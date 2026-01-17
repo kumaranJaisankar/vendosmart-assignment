@@ -10,6 +10,7 @@ export interface CSVRowData {
   estimatedRate: number;
   // Dynamic supplier rates - key is supplier name, value is rate
   supplierRates: Record<string, number>;
+  [key: string]: any;
 }
 
 export const REQUIRED_BASE_HEADERS = [

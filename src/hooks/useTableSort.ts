@@ -20,7 +20,7 @@ export function useTableSort<T extends Record<string, unknown>>(
     direction: null,
   });
 
-  const handleSort = useCallback((column: string, type: 'text' | 'number') => {
+  const handleSort = useCallback((column: string, _type: 'text' | 'number') => {
     setSortState(prevState => {
       // If clicking the same column, toggle direction
       if (prevState.column === column) {

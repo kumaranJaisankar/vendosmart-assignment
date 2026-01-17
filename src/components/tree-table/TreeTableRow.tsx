@@ -3,7 +3,6 @@
  * Matches the redesigned style with vertical lines and hierarchical numbering
  */
 
-import React from 'react';
 import type { TreeNode } from '@/types/tree';
 
 interface TreeTableRowProps {

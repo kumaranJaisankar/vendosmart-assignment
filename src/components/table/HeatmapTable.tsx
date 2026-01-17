@@ -5,7 +5,7 @@
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import type { CSVRowData } from '@/types/csv';
-import type { ColumnConfig, SortState } from '@/types/table';
+import type { ColumnConfig, HeatmapCell } from '@/types/table';
 import { useHeatmap } from '@/hooks/useHeatmap';
 import { useTableSort } from '@/hooks/useTableSort';
 import { TableHeaderCell } from './TableHeaderCell';
@@ -128,9 +128,15 @@ export function HeatmapTable({ data, supplierColumns }: HeatmapTableProps) {
 
     // For non-supplier columns
     const value = row[column.key as keyof CSVRowData];
-    const displayValue = typeof value === 'number' 
-      ? value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-      : (value ?? '-');
+    let displayValue: string;
+    
+    if (typeof value === 'number') {
+      displayValue = value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    } else if (typeof value === 'string') {
+      displayValue = value;
+    } else {
+      displayValue = '-';
+    }
     
     return (
       <div className="px-4 py-4 font-medium text-gray-700">
@@ -179,7 +185,8 @@ export function HeatmapTable({ data, supplierColumns }: HeatmapTableProps) {
           </thead>
           <tbody>
             {sortedData.map((row, rowIndex) => {
-              const heatmapResults = getRowHeatmap(row, supplierColumns);
+              const rowData = row as CSVRowData;
+              const heatmapResults = getRowHeatmap(rowData, supplierColumns);
               
               return (
                 <tr key={rowIndex} className="group hover:bg-gray-50 transition-colors">
@@ -215,7 +222,7 @@ export function HeatmapTable({ data, supplierColumns }: HeatmapTableProps) {
                         className={`${baseClasses} ${frozenClasses} p-0 h-full`}
                         style={style}
                       >
-                        {renderCell(row, column, heatmapCell)}
+                        {renderCell(rowData, column, heatmapCell)}
                       </td>
                     );
                   })}

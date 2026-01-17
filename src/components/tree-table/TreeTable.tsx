@@ -11,7 +11,7 @@ interface TreeTableProps {
 }
 
 export function TreeTable({ data }: TreeTableProps) {
-  const { expandedNodes, toggleNode, collapseAll, isExpanded } = useTreeState();
+  const { toggleNode, collapseAll, isExpanded } = useTreeState();
 
   const renderTreeNode = (node: TreeNode, index: number) => {
     return (
